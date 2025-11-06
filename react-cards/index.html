@@ -9,5 +9,47 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+
+
+    <input id="email" placeholder="enter email address:"><br><br>
+    <input id="password" type="password" placeholder="enter password"><br><br>
+    <button id="submit">submit</button><br><br>
+
+
+    <input id="username" placeholder="username">
+    <p id="msg"></p>
+
+
+    <script>
+      const email = document.getElementById('email')
+      const password = document.getElementById('password')
+      const submit = document.getElementById('submit')
+
+      const input = document.getElementById('username')
+      const msg = document.getElementById('msg')
+
+      input.addEventListener('input', () =>{
+        if (input.value.length <3){
+          msg.textContent = "Name too short"
+          msg.style.color = "red"
+        }
+        else{
+          msg.textContent = "Looks good!"
+          msg.style.color = "green"
+        }
+      })
+
+      function checkInput(){
+        if(email.value && password.value){
+          submit.disabled = false
+        }
+        else{
+          submit.disabled = true
+        }
+      }
+
+      email.addEventListener('input', checkInput)
+      password.addEventListener('input', checkInput)
+    </script>
   </body>
 </html>

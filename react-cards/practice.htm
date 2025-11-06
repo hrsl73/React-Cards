@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+            function checkVariables(){
+            console.log(a)
+            var a = 5
+            let b = 10
+            const c = 15
+
+            if (true){
+                var a = 20
+                let b = 25
+                const c = 30
+
+                console.log("Inside block:")
+                console.log(a)
+                console.log(b)
+                console.log(c)
+            }
+            console.log("Outside block:")
+            console.log(a)
+            console.log(b)
+            console.log(c)
+
+            
+            
+            }
+
+           
+
+
+            function blockScopeBehavior(){
+
+                if (true){
+                    var city = "Delhi";
+                    let country = "India";
+                    const continent = "Asia";
+
+                    console.log("Inside block:");
+                    console.log(city);      
+                    console.log(country);   
+                    console.log(continent); 
+
+                }
+
+                    console.log("Outside block:");
+                    console.log(city);      
+                    // console.log(country);   
+                    // console.log(continent); 
+            }
+
+            function loopsScope(){
+                
+                for (var i = 0; i < 3; i++) {
+                   
+                    setTimeout(() => console.log("var i:", i), 100);
+                }
+
+                for (let j = 0; j < 3; j++) {
+                   
+                    setTimeout(() => console.log("let j:", j), 100);
+                }
+
+            }
+
+            function constWithObjectandNumbers(){
+                const person = { name: "Aarav" };
+                person.age = 25;
+                person.name = "Ravi";
+
+                const numbers = [1, 2, 3];
+                numbers.push(4);
+
+                console.log(person, numbers);
+                console.log("comparison")
+                console.log(10 == "10") //true
+                console.log(10 === "10") //false
+
+            }
+
+
+            function test() {
+                console.log(x);
+                var x = 5;
+
+                if (true) {
+                    var x = 10;
+                    let y = 20;
+                    const z = 30;
+                    console.log(x, y, z);
+                }
+
+                console.log(x);
+            }
+               
+
+
+            checkVariables()
+            blockScopeBehavior()
+            loopsScope()
+            constWithObjectandNumbers()
+            test();
+    </script>
+</body>
+</html>
