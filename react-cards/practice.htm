@@ -7,10 +7,99 @@
 </head>
 <body>
 
+    <h1 id="title">JavaScript DOM</h1>
+    <p class="desc">Learning DOM selection</p>
+
+    <button id="btn">click to change content below</button>
+    <p class="text">Lorem ipsum dolor sit amet.</p>
+
+    <button id="hoverBtn">Hower over me</button><br><br>
+
+    <input type="text" id="nameInput" placeholder="Enter your name"/>
+    <p id="display"></p>
+    <p id="len"></p>
+
+    <button id="contBtn">click to increase count</button>
+    <p id="countId">Count: 0</p>
+
+    <button id="toggleBtn">Light mode</button>
 
     
     <script>
-            function checkVariables(){
+
+        const increaseCount = () =>{
+            let count = 0
+            return function(){
+                count++
+                return count
+            }
+        }
+        const counter = increaseCount()
+        const contBtn = document.getElementById('contBtn')
+        const countNum = document.getElementById('countId')
+        contBtn.addEventListener('click', () =>{
+            countNum.textContent = "Count: " + counter()
+        })
+
+
+
+        hh = document.getElementById('title')
+        pp = document.querySelector('.desc')
+
+        hh.textContent = "JS DOM Practice"
+        pp.style.color = "blue"
+
+        const button = document.getElementById('btn')
+        const para = document.querySelector('.text')
+        const hoverBtn = document.getElementById('hoverBtn')
+
+        button.addEventListener('click', () =>{
+            para.textContent = "The content has been changed!"
+            para.style.color = "green"
+        })
+
+        hoverBtn.addEventListener('mouseover', () =>{
+            hoverBtn.textContent = "Thanks for hovering!"
+            hoverBtn.style.backgroundColor = "yellow"
+        })
+        hoverBtn.addEventListener('mouseout', () =>{
+            hoverBtn.textContent = "Hower over me"
+            hoverBtn.style.backgroundColor = ""
+        })
+
+        const input = document.getElementById('nameInput')
+        const display = document.getElementById('display')
+        const lengthDisplay = document.getElementById('len')
+
+        input.addEventListener("keyup",()=>{
+            display.textContent = "You Typed: " +input.value;
+            lengthDisplay.textContent = "Length: " + input.value.length;
+        })
+
+        const toggleBtn = document.getElementById('toggleBtn')
+        let isLightMode = true
+        toggleBtn.addEventListener('click', () =>{
+            if (isLightMode){
+                document.body.style.backgroundColor = "black"
+                document.body.style.color = "white"
+                toggleBtn.textContent = "Dark mode"
+                isLightMode = false
+            }else{
+                document.body.style.backgroundColor = "white"
+                document.body.style.color = "black"
+                toggleBtn.textContent = "Light mode"
+                isLightMode = true
+            }
+        })
+
+
+
+
+
+
+
+
+        function checkVariables(){
             console.log(a)
             var a = 5
             let b = 10
@@ -159,6 +248,44 @@
             console.log(interestRate(1000))
             console.log(interestRate(1000,10,2))
             console.log(createUser("Harshil", false))
+
+
+            const doHomework = (subject, callback) =>{
+                console.log(`Starting my homework on ${subject} `)
+                callback()
+            }
+
+            doHomework("Science", function(){
+                console.log("Finished my homework.")
+            })
+
+            const timeout = () =>{
+                console.log("Loading Data")
+
+                setTimeout(() =>{
+                    console.log("Data loaded successfully")
+                },2000)
+            }
+
+            timeout()
+
+            const nestedTimeout = () =>{
+                console.log("Starting")
+                setTimeout(()=>{
+                    console.log("Downloading file...")
+                    setTimeout(()=>{
+                        console.log("File downloaded.")
+                        setTimeout(()=>{
+                            console.log("Processing file...")
+                            setTimeout(()=>{
+                                console.log("file is ready.")
+                            },1000)
+                        },1000)
+                    },1000)
+                },1000)
+            }
+
+            nestedTimeout()
 
     </script>
 </body>
