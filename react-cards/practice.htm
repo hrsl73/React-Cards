@@ -24,8 +24,32 @@
 
     <button id="toggleBtn">Light mode</button>
 
+
+    <button id="checkAge">click to check age</button>
+
+
+    <p id="tt"></p>
     
     <script>
+
+        const ageBtn = document.getElementById('checkAge')
+        ageBtn.addEventListener('click',() =>{
+            
+
+        try{
+            let age = prompt("Enter your age:")
+
+            if (age<0){
+                throw new Error("Age cannot be negative.")
+            }
+            console.log("Age is:", age)
+        }catch(error){
+            console.log("Error:", error.message)
+            alert("Invalid")
+        }
+        })
+
+        
 
         const increaseCount = () =>{
             let count = 0
@@ -93,7 +117,140 @@
         })
 
 
+        const car = {
+            brand : "Volkswagen",
+            model : "Virtus",
+            year : 2022,
+        }
+        console.log(car.brand)
+        console.log(car['model'])
+        car.year = 2023
+        console.log(car.year)
 
+
+        console.log("loop using for..in:")
+        for (let detail in car){
+            console.log(detail)
+            console.log(car[detail])
+        }
+
+        for(let key in car){
+            console.log(key + ":" + car[key])
+        }
+        console.log(car)
+        car.color = "Lava Red"
+        console.log(car)
+        delete car.color
+        console.log(car)
+
+
+        const userName = {
+            firstName : "Harshil",
+            lastName : "Mayani",
+            getFullName : () =>{
+                return userName.firstName+" "+userName.lastName
+            }
+        }
+        console.log(userName.getFullName())
+
+        const company = {
+            name : "Tech company",
+            departments:{
+                dev:"Development",
+                hr:"Human Resources"
+            }
+        }
+        const devDept = company.departments.dev
+        console.log(devDept)
+
+        const colors = ["Red", "Green", "Blue", "Yellow", "Purple", "Orange"]
+        const [first,second,third, ...others] = colors
+        console.log(first)
+        console.log(second)
+        console.log(third)
+        console.log(others)
+
+        const {brand,model,year} = car
+        console.log(brand)
+        console.log(model)
+        console.log(year)
+
+        const arr1 = [1,2,3]
+        const arr2 = [4,5,6]
+        const combined = [...arr1, ...arr2]
+        const combine = [...colors, ...combined]
+        console.log(combined)
+        console.log(combine)
+
+        console.log("loop usign for..of")
+        for (let num of combine){
+            console.log(num)
+        }
+
+        const combinedObj = {...userName, ...car}
+        console.log(combinedObj)
+
+        arr2.forEach((num) => console.log(num*2))
+
+
+        const a =[1,2,3,4,5]
+        const b = [6,7,8,9,10]
+
+        console.log("loop for for..in:")
+
+        for(let index in b){
+            console.log(`Index: ${index}, Value: ${b[index]}`)
+        }
+
+        const numberss = a.map((num) => num*2)
+        console.log(numberss)
+
+        const total = numberss.reduce((acc,curr) => acc+curr,0)
+        console.log(total)
+
+        const items = [
+            {name:"bike", price:400000},
+            {name:"car", price:800000},
+            {name:"bus", price:1200000},
+            {name:"truck", price:2000000},
+        ]
+
+        items.push({name:"scooter", price:90000})
+        items.pop()
+        const filteredItems = items.filter((item) =>{
+            return item.price <= 800000
+        })
+        console.log(filteredItems)
+
+        const tt = document.getElementById('tt')
+        try{
+            let result = 10/0
+            console.log(result)
+            console.log(x)
+            
+        }catch(error){
+            console.log("Error occured:",error.message)
+            tt.textContent = "you tried to print x somewhere!!"
+        }
+        console.log("Program continues...")
+
+        const divide = (a,b) =>{
+            if (b == 0){
+                throw new Error("Division by zero is not allowed.")
+            }
+            return a/b
+        }
+
+
+        try{
+            console.log(divide(10,2))
+            console.log(divide(5,0))
+        }catch(error){
+            console.log("Error:", error.message)
+        }
+
+
+        
 
 
 
