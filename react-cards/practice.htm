@@ -494,6 +494,74 @@
         fetchApi()
 
 
+        let outer = ()=>{
+            msg = "Hello outer"
+            console.log(msg)
+            let inner = ()=>{
+                // let msg = "Hiii inner"
+                console.log(msg)
+
+            }
+            msg = "changed inner"
+            inner()
+        }
+        msg = "global"
+        outer()
+        console.log(msg)
+
+        let setCounter = () =>{
+            let count = 0
+            let increment = ()=>{
+                count++
+                console.log(`count increased ${count}`)
+            }
+            return increment
+        }
+        let counter1 = setCounter()
+        counter1()
+        counter1()
+        let counter2 = setCounter()
+        counter2()
+        counter2()
+
+
+        let score = 0
+        increaseScore = (points) =>{
+            score += points
+            console.log(`increased points +${points}`)
+        }
+        decreaseScore = (points) =>{
+            score -= points
+            console.log(`decreased points -${points}`)
+        }
+        getScore = () => {
+            return score
+        }
+
+        increaseScore(5)
+        increaseScore(6)
+        decreaseScore(7)
+        increaseScore(5)
+        finalScore = getScore()
+        console.log(`final score is ${finalScore}`)
+
+
+        function call(){
+            console.log(this)
+        }
+        call()
+        const user ={
+            name:"Harshil",
+            age:20,
+            likesToBe:function(){
+                console.log(`${this.name} likes to be alone..`)
+            }
+        }
+        user.likesToBe()
+
+        
+
+
 
         
 
