@@ -559,11 +559,36 @@
         }
         user.likesToBe()
 
-        
+        // function is also an object..
+
+        function userCreate(username,score){
+            this.username = username
+            this.score = score
+        }
+
+        userCreate.prototype.increment = function(){
+            this.score++
+        }
+
+        userCreate.prototype.printMe = function(){
+            console.log(`price is ${this.score}`)
+        }
+
+        const chai = new userCreate("chai",20)
+        const coffee = new userCreate("coffee",100)
+
+        console.log(chai)
+        console.log(coffee)
+
+        chai.printMe()
+        chai.increment()
+        chai.printMe()
+
+        coffee.printMe()
+        coffee.increment()
+        coffee.printMe()
 
 
-
-        
 
 
 
