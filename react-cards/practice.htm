@@ -34,6 +34,23 @@
     
     <script>
 
+
+        const userOne = {
+            name:"harshil",
+            age:20,
+            mail:"harshil@google.com"
+        }
+        const userTwo = userOne
+
+        userTwo.mail="harshil@google.com"
+        userTwo.name="hello"
+        console.log(userOne)
+        console.log(userTwo)
+
+        // when we try to make another copy of an object it does not make exact copy but insted it just gives a reference to that obbject,
+        // so changing value of second object also changes the values of first object.
+        // Stack (primitive) ; Heap (non-primitive) storage 
+
         const ageBtn = document.getElementById('checkAge')
         ageBtn.addEventListener('click',() =>{
             
