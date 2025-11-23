@@ -68,6 +68,25 @@
         }
         })
 
+
+        const marvel_heros = ["thor","ironman","hulk"]
+        const dc_heros = ["batman","superman","aquaman"]
+
+        const all_heros = [...marvel_heros, ...dc_heros]
+        console.log(all_heros)
+
+        const myArr = [1,2,3,4,[5,6,7],8,9,[0,1,[2,3]]]
+        console.log(myArr.flat(Infinity))
+
+        const num1 = 10
+        const num2 = 20
+        const num3 = 30
+
+
+        console.log(Array.isArray("Harshil")) //returns false
+        console.log(Array.from("Harshil")) // converts in array
+        console.log(Array.from(1000)) //returns empty array
+        console.log(Array.of(num1,num2,num3)) // returns array consisting of elements
         
 
         const increaseCount = () =>{
@@ -604,6 +623,10 @@
         coffee.printMe()
         coffee.increment()
         coffee.printMe()
+
+
+
+
 
 
 
